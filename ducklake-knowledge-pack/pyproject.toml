@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ducklake-knowledge-pack"
+version = "0.1.0"
+description = "Duckcat CLI for building DuckLake knowledge packs."
+requires-python = ">=3.10"
+authors = [{name = "Local Data Platform Team"}]
+license = {text = "Apache-2.0"}
+keywords = ["ducklake", "duckdb", "catalog", "lineage", "codex"]
+
+[project.optional-dependencies]
+duckdb = ["duckdb"]
+
+[project.scripts]
+duckcat = "duckcat.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "scripts"}
+
+[tool.setuptools.packages.find]
+where = ["scripts"]

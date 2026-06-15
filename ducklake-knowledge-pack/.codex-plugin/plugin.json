@@ -1,0 +1,35 @@
+{
+  "name": "ducklake-knowledge-pack",
+  "version": "0.1.0",
+  "description": "Build DuckLake datalakes and maintain Codex-readable knowledge packs alongside them.",
+  "author": {
+    "name": "Local Data Platform Team"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "ducklake",
+    "duckdb",
+    "datalake",
+    "catalog",
+    "lineage",
+    "codex"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "DuckLake Knowledge Pack",
+    "shortDescription": "Build DuckLake lakes while accumulating table knowledge.",
+    "longDescription": "Helps Codex build DuckLake datalakes with DuckDB CLI, then records schema, lineage, file manifests, decisions, queries, trajectory, refinement, and evaluation as Markdown knowledge packs.",
+    "developerName": "Local Data Platform Team",
+    "category": "Productivity",
+    "capabilities": [
+      "Write",
+      "Data Analysis"
+    ],
+    "defaultPrompt": [
+      "Build a DuckLake from these files.",
+      "Add a revenue view and update catalog.",
+      "Evaluate my DuckLake knowledge pack."
+    ],
+    "brandColor": "#0F766E"
+  }
+}
