@@ -17,8 +17,8 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "DuckLake Knowledge Pack",
-    "shortDescription": "Build DuckLake lakes while accumulating table knowledge.",
-    "longDescription": "Helps Codex build DuckLake datalakes with DuckDB CLI, then records schema, lineage, file manifests, decisions, queries, trajectory, refinement, and evaluation as Markdown knowledge packs.",
+    "shortDescription": "Build DuckLake lakes through duckcat while accumulating table knowledge.",
+    "longDescription": "Provides a Codex skill that routes DuckLake build, ingest, enrich, refine, and eval requests to the reproducible duckcat CLI. The plugin teaches installed Codex projects when to call duckcat, how to plan DuckLake mutations, and how to record schema, lineage, file manifests, decisions, queries, trajectory, refinement, and evaluation as Markdown knowledge packs.",
     "developerName": "Local Data Platform Team",
     "category": "Productivity",
     "capabilities": [
@@ -26,9 +26,9 @@
       "Data Analysis"
     ],
     "defaultPrompt": [
-      "Build a DuckLake from these files.",
-      "Add a revenue view and update catalog.",
-      "Evaluate my DuckLake knowledge pack."
+      "Use duckcat to build a DuckLake from these files and update catalog.",
+      "Add a revenue view through duckcat and update the knowledge pack.",
+      "Evaluate my DuckLake knowledge pack with duckcat."
     ],
     "brandColor": "#0F766E"
   }

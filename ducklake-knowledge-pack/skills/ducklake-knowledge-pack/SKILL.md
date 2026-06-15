@@ -7,6 +7,26 @@ description: Build DuckLake datalakes with DuckDB and maintain a file-based Code
 
 Use this skill when the user asks to build, inspect, enrich, refine, or evaluate a DuckLake-backed data lake and its `catalog/` knowledge pack.
 
+## Installed Project Model
+
+When this plugin is installed in another Codex project, this skill is the
+project-facing contract Codex should use for DuckLake knowledge-pack work. The
+plugin does not add a native Codex command by itself; it teaches Codex when and
+how to call the reproducible `duckcat` CLI from the shell.
+
+In consumer projects, prefer this skill whenever the user asks for any of these
+tasks:
+
+- Build or attach a DuckLake and produce a `catalog/` knowledge pack.
+- Ingest raw CSV, Parquet, JSON, SQL, or dbt artifacts into a DuckLake.
+- Enrich, refine, or evaluate an existing DuckLake-backed knowledge pack.
+- Keep build decisions, metadata discovery, lineage, and catalog files aligned.
+
+Treat `duckcat` as the core execution surface for people, Codex, and CI. Keep
+project-specific `AGENTS.md` instructions as optional routing hints; they should
+point Codex to this skill and the `duckcat` CLI rather than redefining the
+workflow.
+
 ## Workflow
 
 1. Inspect the workspace for raw data, DuckLake URI hints, `catalog/`, `docs/`, `sql/`, `dbt/`, and source code.

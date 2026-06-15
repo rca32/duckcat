@@ -49,6 +49,11 @@ Codex plugin에서 실제로 가능한 일은 다음 범위다.
 - Skill 안에서 `duckcat` CLI와 reference/asset을 사용하게 할 수 있다. 단,
   CLI 구현은 자동으로 Codex의 native command가 되는 것이 아니라 Codex가 shell로
   호출하는 repo/plugin 파일이다.
+- 설치된 소비 프로젝트에서 Codex가 이해해야 하는 contract는 해당 프로젝트의
+  `AGENTS.md`가 아니라 plugin metadata와
+  `skills/ducklake-knowledge-pack/SKILL.md`에 있어야 한다. 소비 프로젝트의
+  `AGENTS.md`는 필요할 때 이 skill과 `duckcat` CLI로 routing하는 짧은 hint만
+  추가한다.
 - Plugin은 app integration과 MCP server 설정도 함께 배포할 수 있다. 하지만 이
   프로젝트의 기본 제품 경로는 MCP가 아니라 재현 가능한 CLI다.
 - Plugin은 marketplace를 통해 설치, 제거, 업데이트된다. CLI 기준으로는
@@ -272,6 +277,12 @@ Marketplace entry 예시:
 
 `skills/ducklake-knowledge-pack/SKILL.md`는 Codex가 사용자의 요청을 plugin
 workflow로 해석하게 만드는 진입점이다.
+
+설치된 다른 Codex project에서도 이 파일이 DuckLake knowledge-pack 작업의
+project-facing contract다. Codex는 skill description 또는 사용자의 명시적 skill
+호출을 통해 이 파일을 읽고, 여기 적힌 대로 `duckcat` CLI를 shell에서 실행해야
+한다. 소비 project의 `AGENTS.md`는 선택 사항이며, 사용한다면 workflow를 다시
+정의하지 말고 이 skill과 `duckcat`으로 routing하는 역할만 한다.
 
 Trigger 예시:
 

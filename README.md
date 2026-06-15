@@ -35,7 +35,7 @@ DuckLake mutations, and how to verify the generated catalog artifacts.
 Important paths:
 
 - `ducklake-knowledge-pack/skills/ducklake-knowledge-pack/SKILL.md` is the Codex
-  skill entrypoint for this plugin.
+  skill entrypoint and installed-project contract for this plugin.
 - `ducklake-knowledge-pack/scripts/duckcat/cli.py` implements the `duckcat`
   command.
 - `SPECS.md` contains the product and implementation design.
@@ -148,6 +148,13 @@ intended to contain:
 The plugin does not claim MCP or app integration unless those adapter files are
 actually added. The CLI remains the source of truth for build, enrich, refine,
 and eval behavior.
+
+When installed in another Codex project, the project-facing instructions live in
+the plugin metadata and `skills/ducklake-knowledge-pack/SKILL.md`. A consuming
+project may add a short `AGENTS.md` hint that says to use the installed
+DuckLake Knowledge Pack skill for DuckLake catalog work, but it should not need
+to duplicate the workflow. The skill should route Codex to the same `duckcat`
+commands that humans and CI can run.
 
 ## License
 
